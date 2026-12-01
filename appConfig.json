@@ -1,0 +1,388 @@
+{
+  "general": {
+    "userAgentRegexes": [],
+    "replaceStrings": [],
+    "publicKey": "jbkjybj",
+    "deviceRegKey": "kq5y9nv4u9gw78224jgpze7d98",
+    "appName": "MediControl | Gestión de medic",
+    "initialUrl": "https://yordanmunoz6512-stack.github.io/MediControl/",
+    "keepScreenOn": null,
+    "screenOrientation": {
+      "iphone": null,
+      "ipad": null,
+      "androidPhone": null,
+      "androidTablet": null
+    },
+    "enableWindowOpen": true,
+    "userAgentAdd": "median",
+    "forceUserAgent": "",
+    "iosUserAgentAdd": "median",
+    "iosForceUserAgent": "",
+    "androidUserAgentAdd": "median",
+    "androidForceUserAgent": "",
+    "nativeBridgeUrls": [],
+    "languages": [],
+    "iosBundleId": "co.median.ios.jbkjybj",
+    "iosVersionName": "1.0",
+    "androidPackageName": "co.median.android.jbkjybj",
+    "androidVersionName": "1.0",
+    "androidSigningKey": "release",
+    "iosCustomHeaders": {},
+    "androidCustomHeaders": {},
+    "injectMedianJS": true,
+    "forceSessionCookieExpiry": 0
+  },
+  "navigation": {
+    "ignorePageFinishedRegexes": [],
+    "redirects": [],
+    "iosSettings": {},
+    "iosPullToRefresh": true,
+    "androidPullToRefresh": false,
+    "swipeGestures": null,
+    "iosConnectionOfflineTime": 10,
+    "androidConnectionOfflineTime": 10,
+    "linkBehavior": {
+      "active": true,
+      "rules": [
+        {
+          "id": 1,
+          "routes": "*:",
+          "mode": "external",
+          "label": "Non-web links",
+          "pagesToTrigger": "custom"
+        },
+        {
+          "id": 2,
+          "routes": "**.facebook.com/**",
+          "mode": "appbrowser",
+          "label": "Facebook",
+          "pagesToTrigger": "custom"
+        },
+        {
+          "id": 3,
+          "routes": "**.twitter.com/**",
+          "mode": "appbrowser",
+          "label": "Twitter/X",
+          "pagesToTrigger": "custom"
+        },
+        {
+          "id": 4,
+          "routes": "**.x.com/**",
+          "mode": "appbrowser",
+          "label": "Twitter/X",
+          "pagesToTrigger": "custom"
+        },
+        {
+          "id": 5,
+          "routes": "**.instagram.com/**",
+          "mode": "appbrowser",
+          "label": "Instagram",
+          "pagesToTrigger": "custom"
+        },
+        {
+          "id": 6,
+          "routes": "maps.google.com/**",
+          "mode": "appbrowser",
+          "label": "Google Maps",
+          "pagesToTrigger": "custom"
+        },
+        {
+          "id": 7,
+          "routes": "**.google.com/maps/search/**",
+          "mode": "appbrowser",
+          "label": "Google Maps Search",
+          "pagesToTrigger": "custom"
+        },
+        {
+          "id": 8,
+          "routes": "**.linkedin.com/**",
+          "mode": "appbrowser",
+          "label": "LinkedIn",
+          "pagesToTrigger": "custom"
+        },
+        {
+          "id": 9,
+          "routes": "login.microsoftonline.com/**",
+          "mode": "internal",
+          "label": "Microsoft Login",
+          "pagesToTrigger": "custom"
+        },
+        {
+          "id": 10,
+          "routes": "**.github.io/**",
+          "mode": "internal",
+          "label": "All pages on my domain",
+          "pagesToTrigger": "domain"
+        },
+        {
+          "id": 11,
+          "routes": "**",
+          "mode": "appbrowser",
+          "label": "All Other Links",
+          "pagesToTrigger": "all"
+        }
+      ]
+    },
+    "newWindowRules": {
+      "active": true,
+      "rules": []
+    },
+    "deepLinkDomains": {
+      "enableAndroidApplinks": false,
+      "domains": [],
+      "webCredentialsDomains": []
+    },
+    "defaultStyles": {
+      "topNavigationBar": {
+        "styling": {
+          "ios": {
+            "defaultDisplay": "text",
+            "imageType": "appIcon",
+            "newImage": "assets/defaults/app-icon-placeholder.png",
+            "newImageDark": "assets/defaults/app-icon-placeholder.png",
+            "textColor": "#0E0D08",
+            "textColorDark": "#ffffff",
+            "tintColor": "#f8f8f8",
+            "tintColorDark": "#202020",
+            "hideOnScroll": false
+          },
+          "android": {
+            "backgroundColor": "#FFFFFF",
+            "backgroundColorDark": "#333333",
+            "defaultDisplay": "text",
+            "imageType": "appIcon",
+            "newImage": "assets/defaults/app-icon-placeholder.png",
+            "newImageDark": "assets/defaults/app-icon-placeholder.png",
+            "textColor": "#1A100B",
+            "textColorDark": "#FFFFFF",
+            "hideOnScroll": false
+          }
+        }
+      },
+      "sidebarNavigationBar": {
+        "styling": {
+          "ios": {
+            "backgroundColor": "#f8f8f8",
+            "backgroundColorDark": "#202020",
+            "sidebarFont": "Default",
+            "sidebarImage": "assets/defaults/app-icon-placeholder.png",
+            "sidebarImageDark": "assets/defaults/app-icon-placeholder.png",
+            "textColor": "#0E0D08",
+            "textColorDark": "#ffffff",
+            "type": "appIcon"
+          },
+          "android": {
+            "showAppName": true,
+            "showLogo": true,
+            "backgroundColor": "#FFFFFF",
+            "backgroundColorDark": "#333333",
+            "foregroundColor": "#1A100B",
+            "foregroundColorDark": "#FFFFFF",
+            "separatorColor": "#CCCCCC",
+            "separatorColorDark": "#666666",
+            "highlightColor": "#1A100B",
+            "highlightColorDark": "#FFFFFF"
+          }
+        }
+      },
+      "bottomTabBar": {
+        "styling": {
+          "android": {
+            "backgroundColor": "#FFFFFF",
+            "backgroundColorDark": "#333333",
+            "textColor": "#949494",
+            "textColorDark": "#FFFFFF",
+            "indicatorColor": "#1A100B",
+            "indicatorColorDark": "#666666",
+            "hideOnScroll": false
+          },
+          "ios": {
+            "tintColor": "#f8f8f8",
+            "tintColorDark": "#000000",
+            "inactiveColor": "#A1A1A1",
+            "inactiveColorDark": "#818181",
+            "hideOnScroll": false
+          }
+        }
+      },
+      "contextualNavToolbar": {
+        "styling": {
+          "backgroundColor": "#ffffff",
+          "backgroundColorDark": "#333333"
+        }
+      }
+    },
+    "iosShowRefreshButton": false,
+    "androidShowRefreshButton": false,
+    "instances": [
+      {
+        "id": "default",
+        "name": "Default",
+        "visibleIn": "**",
+        "custom": false,
+        "components": {
+          "topNavigationBar": {
+            "active": false,
+            "items": [],
+            "dynamicTitle": {
+              "customTitle": false,
+              "showImage": false,
+              "title": ""
+            }
+          },
+          "sidebarNavigationBar": {
+            "active": false,
+            "items": [],
+            "menuSelectionConfig": {
+              "redirectLocations": [
+                {
+                  "regex": ".*",
+                  "menuName": "default",
+                  "loggedIn": true
+                }
+              ]
+            }
+          },
+          "bottomTabBar": {
+            "active": false,
+            "items": []
+          },
+          "contextualNavToolbar": {
+            "active": false,
+            "items": [
+              {
+                "system": "back"
+              },
+              {
+                "system": "forward"
+              },
+              {
+                "system": "refresh"
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "androidShowOfflinePage": true,
+    "iosShowOfflinePage": true
+  },
+  "styling": {
+    "splashScreen": {
+      "ios": {
+        "backgroundImage": "assets/defaults/ios_launch_screen_background_default_light_1_2x2.png",
+        "backgroundImageDark": "assets/defaults/ios_launch_screen_background_default_dark_1_2x2.png",
+        "backgroundColor": "#FFFFFF",
+        "backgroundColorDark": "#0E0D08",
+        "centerImage": "assets/defaults/splash-light-transparent.png",
+        "centerImageDark": "assets/defaults/splash-dark-transparent.png",
+        "animation": null,
+        "animationDark": null,
+        "animationFrame": null,
+        "animationFrameDark": null,
+        "animationLoop": "once",
+        "animated": false
+      },
+      "android": {
+        "launchImages": {},
+        "launchImagesDark": {},
+        "showSplash": true,
+        "backgroundColor": "#FFFFFF",
+        "backgroundColorDark": "#1A100B",
+        "animation": null,
+        "animationDark": null,
+        "animationFrame": null,
+        "animationFrameDark": null,
+        "animationLoop": "once",
+        "animated": false
+      }
+    },
+    "transitionInteractiveDelayMax": 0.2,
+    "menuAnimationDuration": 0.15,
+    "iosTheme": "default",
+    "androidTabPressedBackgroundColor": "#CCCCCC",
+    "androidTabPressedBackgroundColorDark": "#999999",
+    "androidBackgroundColor": "#FFFFFF",
+    "androidBackgroundColorDark": "#333333",
+    "icon": "assets/defaults/app-icon-placeholder.png",
+    "iosIcon": "assets/defaults/app-icon-placeholder.png",
+    "customIcons": {},
+    "iosDarkMode": "auto",
+    "iosEnableBlurInStatusBar": false,
+    "iosStatusBarStyle": "auto",
+    "iosEnableOverlayInStatusBar": false,
+    "iosStatusBarBackgroundColor": "#ffffffff",
+    "iosStatusBarBackgroundColorDark": "#000000",
+    "androidStatusBarStyle": "auto",
+    "androidEnableOverlayInStatusBar": false,
+    "androidStatusBarBackgroundColor": "#5C5C5C",
+    "androidStatusBarBackgroundColorDark": "#333333",
+    "iosTintColor": "#0E0D08",
+    "iosTintColorDark": "#ffffff",
+    "androidIcon": "assets/defaults/app-icon-placeholder.png",
+    "androidTheme": "auto",
+    "androidAccentColor": "#009688",
+    "androidAccentColorDark": "#80cbc4",
+    "androidSystemNavBarColor": "#FFFFFF",
+    "androidSystemNavBarColorDark": "#000000",
+    "androidPullToRefreshColor": "#1A100B",
+    "androidPullToRefreshColorDark": "#FFFFFF",
+    "iosActivityIndicatorColor": "#808080",
+    "iosActivityIndicatorColorDark": "#808080",
+    "androidActivityIndicatorColor": "#808080",
+    "androidActivityIndicatorColorDark": "#808080",
+    "androidWebviewTextZoom": null,
+    "hideWebviewAlpha": 0.5,
+    "forceViewportWidth": null,
+    "initialZoom": null,
+    "pinchToZoom": null,
+    "iosDynamicType": null,
+    "iosGlassDesign": false,
+    "iosTransparentNavBar": true,
+    "androidSwipeNavigationBackgroundColor": "#FFFFFF",
+    "androidSwipeNavigationBackgroundColorDark": "#333333",
+    "androidSwipeNavigationActiveColor": "#000000",
+    "androidSwipeNavigationActiveColorDark": "#FFFFFF",
+    "androidSwipeNavigationInactiveColor": "#666666",
+    "androidSwipeNavigationInactiveColorDark": "#666666",
+    "disableAnimations": false
+  },
+  "allowZoom": null,
+  "contextMenu": {
+    "enabled": false,
+    "linkActions": [
+      "copyLink",
+      "openExternal"
+    ]
+  },
+  "security": {
+    "network": {
+      "allowInsecure": null
+    }
+  },
+  "permissions": {
+    "usesGeolocation": false,
+    "iosLocationUsageDescription": "",
+    "iosCameraUsageDescription": "",
+    "iosPhotoLibraryUsageDescription": "",
+    "iosMicrophoneUsageDescription": "",
+    "enableWebRTCamera": false,
+    "enableWebRTCMicrophone": false,
+    "androidDownloadToPublicStorage": false,
+    "iOSATTUserTrackingDescription": "",
+    "iOSRequestATTConsentOnLoad": false
+  },
+  "developmentTools": {
+    "enableWebConsoleLogs": false
+  },
+  "services": {
+    "oneSignalV5": {
+      "active": false
+    },
+    "firebaseMessaging": {
+      "active": false,
+      "autoRegister": true,
+      "showForegroundNotifications": true
+    }
+  }
+}
