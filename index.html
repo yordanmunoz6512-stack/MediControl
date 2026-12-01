@@ -1,0 +1,160 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1565C0">
+  <title>MediControl | Gestión de medicamentos</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-icon">✚</span>
+      <span>MediControl</span>
+    </div>
+    <button class="notification" onclick="showNotifications()" aria-label="Notificaciones">♧</button>
+  </header>
+
+  <main class="container">
+
+    <section id="inicio" class="page active">
+      <p class="date" id="today"></p>
+      <h1>Hola, Juan 👋</h1>
+      <p class="subtitle">¡Cuidar tu salud es lo más importante!</p>
+
+      <div class="next-card">
+        <span class="tag">PRÓXIMA TOMA</span>
+        <h2 id="nextMedicine">Paracetamol 500 mg</h2>
+        <p>1 pastilla · 08:00 PM</p>
+        <p class="stock">📦 Stock restante: <strong>6 pastillas</strong></p>
+        <div class="actions">
+          <button class="btn-light" onclick="postponeDose()">Posponer</button>
+          <button class="btn-green" onclick="takeDose()">✓ Marcar como tomada</button>
+        </div>
+      </div>
+
+      <h2 class="section-title">Resumen de hoy</h2>
+      <div class="stats">
+        <div class="stat-card">
+          <strong id="takenCount">0</strong>
+          <span>Tomas realizadas</span>
+        </div>
+        <div class="stat-card">
+          <strong id="pendingCount">1</strong>
+          <span>Tomas pendientes</span>
+        </div>
+      </div>
+
+      <h2 class="section-title">Actividad reciente</h2>
+      <div id="recentActivity" class="panel">
+        <p class="empty">Todavía no hay registros.</p>
+      </div>
+    </section>
+
+    <section id="medicamentos" class="page">
+      <h1>Medicamentos 💊</h1>
+      <p class="subtitle">Administra tus tratamientos.</p>
+      <button class="btn-primary" onclick="openForm()">+ Agregar medicamento</button>
+      <div id="medicineList" class="list"></div>
+    </section>
+
+    <section id="recordatorios" class="page">
+      <h1>Recordatorios 🔔</h1>
+      <p class="subtitle">Organiza tus horarios de medicación.</p>
+      <div class="panel reminder">
+        <div><strong>08:00 AM</strong><p>Recordatorio de la mañana</p></div>
+        <input type="checkbox" checked aria-label="Activar recordatorio de mañana">
+      </div>
+      <div class="panel reminder">
+        <div><strong>02:00 PM</strong><p>Recordatorio de la tarde</p></div>
+        <input type="checkbox" checked aria-label="Activar recordatorio de tarde">
+      </div>
+      <div class="panel reminder">
+        <div><strong>08:00 PM</strong><p>Recordatorio de la noche</p></div>
+        <input type="checkbox" checked aria-label="Activar recordatorio de noche">
+      </div>
+      <h2 class="section-title">Avisos</h2>
+      <div class="alert">🟠 Recuerda revisar el stock de Ibuprofeno 400 mg.</div>
+    </section>
+
+    <section id="historial" class="page">
+      <h1>Historial 📋</h1>
+      <p class="subtitle">Consulta tus registros de medicación.</p>
+      <h3>Hoy</h3>
+      <div id="historyList" class="panel">
+        <p class="empty">No hay tomas registradas todavía.</p>
+      </div>
+    </section>
+
+    <section id="configuracion" class="page">
+      <h1>Configuración ⚙️</h1>
+      <p class="subtitle">Personaliza tu experiencia.</p>
+
+      <div class="panel settings">
+        <h3>Preferencias</h3>
+        <label>Notificaciones <input type="checkbox" checked></label>
+        <label>Vibración <input type="checkbox" checked></label>
+        <label>Volumen <input type="range" min="0" max="100" value="70"></label>
+        <label>Idioma
+          <select><option>Español</option><option>English</option></select>
+        </label>
+        <label>Formato de hora
+          <select><option>12 horas</option><option>24 horas</option></select>
+        </label>
+      </div>
+
+      <div class="panel settings">
+        <h3>Perfil de usuario</h3>
+        <div class="avatar">J</div>
+        <label>Nombre<input id="profileName" value="Juan"></label>
+        <label>Correo electrónico<input type="email" value="juan@email.com"></label>
+        <button class="btn-primary" onclick="saveProfile()">Guardar cambios</button>
+      </div>
+    </section>
+
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-item selected" onclick="navigate('inicio',this)">⌂<span>Inicio</span></button>
+    <button class="nav-item" onclick="navigate('medicamentos',this)">✚<span>Medicamentos</span></button>
+    <button class="nav-item" onclick="navigate('recordatorios',this)">◷<span>Recordatorios</span></button>
+    <button class="nav-item" onclick="navigate('historial',this)">▤<span>Historial</span></button>
+    <button class="nav-item" onclick="navigate('configuracion',this)">⚙<span>Ajustes</span></button>
+  </nav>
+
+  <dialog id="medicineDialog">
+    <form id="medicineForm">
+      <h2>Agregar medicamento</h2>
+      <label>Nombre del medicamento
+        <input id="medName" required placeholder="Ej. Paracetamol">
+      </label>
+      <label>Dosis
+        <input id="medDose" required placeholder="Ej. 500 mg">
+      </label>
+      <label>Frecuencia
+        <select id="medFrequency">
+          <option>Cada 8 horas</option>
+          <option>Cada 12 horas</option>
+          <option>Una vez al día</option>
+          <option>Según indicación médica</option>
+        </select>
+      </label>
+      <label>Horario
+        <input id="medTime" type="time" required value="20:00">
+      </label>
+      <label>Stock (pastillas)
+        <input id="medStock" type="number" min="0" value="10" required>
+      </label>
+      <div class="actions">
+        <button type="button" class="btn-light" onclick="closeForm()">Cancelar</button>
+        <button type="submit" class="btn-primary">Guardar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
